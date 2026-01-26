@@ -13,7 +13,6 @@ const user = {
 }
 
 const userNavigation = [
-    { name: 'Your profile', href: '#' },
     { name: 'Settings', href: '#' },
     { name: 'Sign out', action: 'logout' },
 ]

@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import Vue from 'vue'
 import { ref } from 'vue'
 import { useRouter } from "vue-router";
 import LoginModal from '@/views/login/LoginModal.vue'
+import PasswordModal from '@/views/login/PasswordModal.vue'
 
 const loginModalRef = ref<InstanceType<typeof LoginModal> | null>(null)
+const passwordModalRef = ref<InstanceType<typeof PasswordModal> | null>(null)
 
 function onModal(message: string) {
   modalMessage.value = message;
@@ -45,6 +46,7 @@ async function onLogin(){
 </script>
 <template>
     <LoginModal ref="loginModalRef" :message="modalMessage" />
+    <PasswordModal ref="passwordModalRef" />
 
     <div class="flex min-h-full flex-1 flex-col justify-center px-6 py-12 lg:px-8">
         <div class="sm:mx-auto sm:w-full sm:max-w-sm">
@@ -68,7 +70,7 @@ async function onLogin(){
                 <label for="password" class="block text-sm/6 font-medium text-gray-900"
                 pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}" >Password</label>
                 <div class="text-sm">
-                <a href="#" class="font-semibold text-indigo-600 hover:text-indigo-500">비밀번호 찾기</a>
+                <a href="#" class="font-semibold text-indigo-600 hover:text-indigo-500" @click.prevent="passwordModalRef?.show()">비밀번호 초기화</a>
                 </div>
             </div>
             <div class="mt-2">
@@ -90,3 +92,5 @@ async function onLogin(){
         </div>
     </div>
 </template>
+
+
