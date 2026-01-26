@@ -5,7 +5,7 @@ import CmsView from '@/views/cms/Index.vue'
 import UserView from '@/views/user/Index.vue'
 import Login from '@/views/login/Login.vue'
 import Register from '@/views/login/Register.vue'
-import NotFound from "@/layouts/NotFount.vue"
+import NotFound from "@/views/error/404Error.vue"
 
 const router = createRouter({
   history: createWebHistory(),
@@ -47,11 +47,11 @@ const router = createRouter({
       meta: { layout: 'CommonLayout' },
     },
     {
-        path: "/:pathMatch(.*)*",
-        name: "NotFound",
-        component: NotFound,
-        meta: {public: true}
-      }
+      path: "/:pathMatch(.*)*",
+      name: "NotFound",
+      component: NotFound,
+      meta: { layout: 'ErrorLayout', public: true }
+    }
   ],
 })
 
