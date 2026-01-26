@@ -2,6 +2,7 @@
 import { computed, type Component } from "vue";
 import { useRoute } from "vue-router";
 import CommonLayout from "@/layouts/CommonLayout.vue";
+import AuthLayout from "@/layouts/AuthLayout.vue";
 
 const route = useRoute();
 const layout = computed(() => {
@@ -9,9 +10,10 @@ const layout = computed(() => {
 
   const layouts: Record<string, Component> = {
     CommonLayout,
+    AuthLayout
   };
 
-  return layouts[name as keyof typeof layouts] ?? CommonLayout;
+  return layouts[name as keyof typeof layouts];
 });
 </script>
 
