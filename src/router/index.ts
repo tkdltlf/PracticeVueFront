@@ -55,6 +55,8 @@ const router = createRouter({
   ],
 })
 
+/**
+ * httpOnly시 백단에 주기적으로 인증된 사용자인지 확인하기위한 API
 async function isAuthenticated() {
   try {
   
@@ -64,6 +66,19 @@ async function isAuthenticated() {
     return false
   }
 }
+*/
+function getCookie(name: string): string | null {
+  const pair = document.cookie
+    .split('; ')
+    .find((row) => row.startsWith(name + '='));
+  return pair ? decodeURIComponent(pair.split('=').slice(1).join('=')) : null;
+}
+
+async function isAuthenticated() {
+  const token = getCookie('access_token');
+  return !!token;
+}
+
 
 router.beforeEach(async (to) =>{
   const authed = await isAuthenticated()

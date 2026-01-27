@@ -8,8 +8,8 @@ const loginModalRef = ref<InstanceType<typeof LoginModal> | null>(null)
 const passwordModalRef = ref<InstanceType<typeof PasswordModal> | null>(null)
 
 function onModal(message: string) {
-  modalMessage.value = message;
-  loginModalRef.value?.show()
+    modalMessage.value = message;
+    loginModalRef.value?.show()
 }
 
 const userId = ref("");
@@ -18,7 +18,6 @@ const modalMessage = ref('')
 const router = useRouter();
 
 async function onLogin(){
-
     const API_URL_LOGIN = "/auth/login"
     const params = new URLSearchParams();
     params.set("userId", userId.value);
