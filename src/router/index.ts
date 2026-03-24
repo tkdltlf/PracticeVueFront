@@ -3,6 +3,8 @@ import Dashboard from '@/views/dashboard/Index.vue'
 import CatalogView from '@/views/catalog/Index.vue'
 import CmsView from '@/views/cms/Index.vue'
 import UserView from '@/views/user/Index.vue'
+import LLMView from '@/views/ai/Index.vue'
+import SmartBlur from '@/views/smartblur/index.vue'
 import Login from '@/views/login/Login.vue'
 import Register from '@/views/login/Register.vue'
 import NotFound from "@/views/error/404Error.vue"
@@ -14,13 +16,13 @@ const router = createRouter({
       path: "/login",
       name: 'login',
       component: Login,
-      meta: {layout: 'AuthLayout', public: true}
+      meta: { layout: 'AuthLayout', public: true }
     },
     {
       path: '/register',
       name: 'register',
       component: Register,
-      meta: {layout: 'AuthLayout', public: true}
+      meta: { layout: 'AuthLayout', public: true }
     },
     {
       path: '/',
@@ -47,6 +49,18 @@ const router = createRouter({
       meta: { layout: 'CommonLayout' },
     },
     {
+      path: '/ai',
+      name: 'ai',
+      component: LLMView,
+      meta: { layout: 'CommonLayout' },
+    },
+    {
+      path: '/smartblur',
+      name: 'smartblur',
+      component: SmartBlur,
+      meta: { layout: 'CommonLayout' },
+    },
+    {
       path: "/:pathMatch(.*)*",
       name: "NotFound",
       component: NotFound,
@@ -55,42 +69,35 @@ const router = createRouter({
   ],
 })
 
-/**
- * httpOnly시 백단에 주기적으로 인증된 사용자인지 확인하기위한 API
 async function isAuthenticated() {
   try {
-  
-    const response = await fetch('/auth/me', { method: 'POST' });
+    const response = await fetch('/auth/me', {
+      method: 'POST',
+      cache: 'no-store',
+    })
+
     return response.ok
   } catch {
     return false
   }
 }
-*/
-function getCookie(name: string): string | null {
-  const pair = document.cookie
-    .split('; ')
-    .find((row) => row.startsWith(name + '='));
-  return pair ? decodeURIComponent(pair.split('=').slice(1).join('=')) : null;
-}
 
-async function isAuthenticated() {
-  const token = getCookie('access_token');
-  return !!token;
-}
-
-
-router.beforeEach(async (to) =>{
+router.beforeEach(async (to) => {
   const authed = await isAuthenticated()
+
   if (to.meta.public) {
-    if (authed && (to.name === "login" || to.name === "register")) {
-      return { name: "home" };
+    if (authed && (to.name === 'login' || to.name === 'register')) {
+      return { name: 'home' }
     }
-    return true;
+
+    return true
   }
 
-  if(!authed) return { name: "login"};
-  
-  return true;
+  if (!authed) {
+    return { name: 'login' }
+  }
+
+  return true
 })
+
 export default router

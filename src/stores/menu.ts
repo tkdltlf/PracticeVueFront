@@ -28,6 +28,16 @@ export const useMenuStore = defineStore('menu', () => {
       name: '회원관리',
       url: '/user',
       iconUrl: 'https://unpkg.com/lucide-static/icons/users.svg',
+    },
+    {
+      name: 'LLM',
+      url: '/ai',
+      iconUrl: 'https://unpkg.com/lucide-static/icons/computer.svg',
+    },
+    {
+      name: 'SmartBlur',
+      url: '/smartblur',
+      iconUrl: 'https://unpkg.com/lucide-static/icons/computer.svg',
     }
   ])
 
