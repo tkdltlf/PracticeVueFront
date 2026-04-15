@@ -3,8 +3,10 @@ import { useMenuStore } from "@/stores/menu";
 import { Disclosure, DisclosureButton, DisclosurePanel, Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/vue'
 import { Bars3Icon, BellIcon, XMarkIcon } from '@heroicons/vue/24/outline'
 import { useRouter } from 'vue-router'
+import { useAuthStore } from '@/stores/auth'
 
 const menuStore = useMenuStore();
+const authStore = useAuthStore()
 const user = {
     name: 'Tom Cook',
     email: 'tom@example.com',
@@ -20,7 +22,11 @@ const userNavigation = [
 const router = useRouter()
 
 async function onLogout() {
-  await fetch('/auth/logout', { method: 'POST' })
+  try {
+    await fetch('/auth/logout', { method: 'POST' })
+  } finally {
+    authStore.clearAuth()
+  }
   await router.push({ path: '/login' })
 }
 </script>

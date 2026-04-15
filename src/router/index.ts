@@ -8,6 +8,8 @@ import SmartBlur from '@/views/smartblur/index.vue'
 import Login from '@/views/login/Login.vue'
 import Register from '@/views/login/Register.vue'
 import NotFound from "@/views/error/404Error.vue"
+import { useAuthStore } from '@/stores/auth'
+import { pinia } from '@/stores'
 
 const router = createRouter({
   history: createWebHistory(),
@@ -69,21 +71,9 @@ const router = createRouter({
   ],
 })
 
-async function isAuthenticated() {
-  try {
-    const response = await fetch('/auth/me', {
-      method: 'POST',
-      cache: 'no-store',
-    })
-
-    return response.ok
-  } catch {
-    return false
-  }
-}
-
 router.beforeEach(async (to) => {
-  const authed = await isAuthenticated()
+  const authStore = useAuthStore(pinia)
+  const authed = await authStore.checkAuth()
 
   if (to.meta.public) {
     if (authed && (to.name === 'login' || to.name === 'register')) {

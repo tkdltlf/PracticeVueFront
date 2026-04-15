@@ -3,6 +3,7 @@ import { ref } from 'vue'
 import { useRouter } from "vue-router";
 import LoginModal from '@/views/login/LoginModal.vue'
 import PasswordModal from '@/views/login/PasswordModal.vue'
+import { useAuthStore } from '@/stores/auth'
 
 const loginModalRef = ref<InstanceType<typeof LoginModal> | null>(null)
 const passwordModalRef = ref<InstanceType<typeof PasswordModal> | null>(null)
@@ -16,6 +17,7 @@ const userId = ref("");
 const password = ref("");
 const modalMessage = ref('')
 const router = useRouter();
+const authStore = useAuthStore()
 
 async function onLogin(){
     const API_URL_LOGIN = "/auth/login"
@@ -36,6 +38,7 @@ async function onLogin(){
         return;
         }
 
+        authStore.setAuthenticated(true)
         await router.push({path: '/'})
 
     } catch (e) {
